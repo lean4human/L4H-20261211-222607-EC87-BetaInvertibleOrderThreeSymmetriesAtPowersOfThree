@@ -24,6 +24,30 @@
           "value": "对三的每个正整数次幂模数，确定贝塔可逆的三阶循环子群的规范等价类数目，并为每一类给出一个显式生成元。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent one has three indices. All larger exponents have seven. The positivity hypothesis excludes the zero exponent and the identity is excluded by the order condition.",
+        "correspondence": {
+          "conclusion": "The proposed explicit matrices are admissible, and every admissible matrix is gauge conjugate to exactly one indexed representative up to exchanging the two choices of generator.",
+          "correspondence": "The finite index type gives the claimed count per exponent. The block construction gives its concrete matrices and unique coverage gives the claimed classification.",
+          "definitions": "Fluxes and characters give the ordered coordinates. Their dot product determines the spin and, by polarization, the braiding. The beta block sends characters to fluxes.",
+          "hypotheses": "Each matrix has exact order three, preserves the quadratic form, and has an invertible beta block for each nonidentity power.",
+          "reviewer": "site-review-iD25E6dDw62Mdie03ZS2wU-xfwfC-HDkgkNgDM8KQqc",
+          "scope": "The original authors identified the general cyclic classification as missing. Their low-modulus computations are partial evidence. The registered target proposes specific counts and a uniform list, with its negation rejecting this proposed answer.",
+          "source_statement": "The paragraph after the argument using Equation Five dot Nine asks for the number and general forms of inequivalent order three generators at a general positive power of three. Table Three gives the first three counts."
+        },
+        "dependencies": "The mathematical reading uses the definitions from Sections Two and Three and the question and gauge convention in Section Five. The Lean target imports Mathlib and defines the form, block tests, relation and lists locally.",
+        "domains": "The exponent is a positive natural number. The coefficient ring consists of residues modulo the corresponding power of three. Both summands have two coordinates.",
+        "evidence": {
+          "audit_sha256": "814f8513ee48a4022899d2b447fb033d82915796aca05d965dbad459af0ec720",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7fa4c2b9a344900a3a124549fe2a0106d7e1cc069e9473721af8a8032ac75068"
+        },
+        "nonvacuity": "Appendix D exhibits representatives for the smallest modulus. The registration asserts validity for every member of each nonempty list, as well as coverage.",
+        "preparer": "site-publication-efde2fc76224bae4b0505be02db3121b8b6b4a3d",
+        "reviewer": "site-review-iD25E6dDw62Mdie03ZS2wU-xfwfC-HDkgkNgDM8KQqc",
+        "source_sha256": "f4033721dbc1058f08f3c7bcfa737787758624fa342d36abbf41d7fcaab34ed4",
+        "target_digest": "0fdf3448d6ba10e87b0d39e369707c6c805fd52b40d3f7a139fe432612515a84"
+      },
       "source": {
         "authors": [
           "Da-Chuan Lu",
@@ -36,7 +60,7 @@
         "revision": "efde2fc76224bae4b0505be02db3121b8b6b4a3d",
         "sha256": "f4033721dbc1058f08f3c7bcfa737787758624fa342d36abbf41d7fcaab34ed4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0fdf3448d6ba10e87b0d39e369707c6c805fd52b40d3f7a139fe432612515a84"
     }
   }
