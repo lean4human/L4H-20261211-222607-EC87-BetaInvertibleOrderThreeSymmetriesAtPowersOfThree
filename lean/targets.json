@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-222607-EC87-BetaInvertibleOrderThreeSymmetriesAtPowersOfThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive exponent $r$, how many equivalence classes of these order-three generators are there, and what explicit matrices represent all the classes?\n\nThe Lean target uses the following explicit classification, derived for this registration. Define\n$$J=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix},\\qquad C=\\begin{pmatrix}0&-1\\\\1&-1\\end{pmatrix},\\qquad H=\\begin{pmatrix}-1&0\\\\0&1\\end{pmatrix},\\qquad T(g)=\\begin{pmatrix}-g&-gJ\\\\-Jg&0\\end{pmatrix}.$$\n\nFor $r=1$ the three representatives are $T(g)$ for $g=I_2,C,HCH$. For every $r\\ge 2$ the seven representatives comprise these three and the four matrices $T(I_2+3^{r-1}X)$ with\n$$X\\in\\left\\{\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\ \\begin{pmatrix}0&-1\\\\0&0\\end{pmatrix},\\ \\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\ J\\right\\}.$$\nThe target requires each listed matrix to be an admissible generator and each admissible generator to be equivalent to exactly one listed representative.",
+          "title": "Classification of beta-invertible order-three anyon symmetries at powers of three",
+          "value": "Determine the exact number of gauge-equivalence classes of beta-invertible cyclic subgroups of order three at every positive power of three, with one explicit generator per class."
+        },
+        "zh": {
+          "statement": "对每个正整数指数 $r$，求上述三阶生成元的等价类数目，并给出覆盖全部等价类的显式矩阵代表。\n\nLean 目标采用本次登记推导出的如下显式分类。定义\n$$J=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix},\\qquad C=\\begin{pmatrix}0&-1\\\\1&-1\\end{pmatrix},\\qquad H=\\begin{pmatrix}-1&0\\\\0&1\\end{pmatrix},\\qquad T(g)=\\begin{pmatrix}-g&-gJ\\\\-Jg&0\\end{pmatrix}.$$\n\n当 $r=1$ 时，三个代表为 $g=I_2,C,HCH$ 对应的 $T(g)$。对每个 $r\\ge 2$，七个代表包括前述三个以及由如下四个 $X$ 得到的 $T(I_2+3^{r-1}X)$。\n$$X\\in\\left\\{\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\ \\begin{pmatrix}0&-1\\\\0&0\\end{pmatrix},\\ \\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\ J\\right\\}.$$\n目标要求每个列出的矩阵均为符合条件的生成元，且每个符合条件的生成元恰与一个列出的代表等价。",
+          "title": "三的幂模数下贝塔可逆的三阶任意子对称分类",
+          "value": "对三的每个正整数次幂模数，确定贝塔可逆的三阶循环子群的规范等价类数目，并为每一类给出一个显式生成元。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Da-Chuan Lu",
+          "Zhengdi Sun",
+          "Zipei Zhang"
+        ],
+        "locator": "Section Five, subsection One, printed page sixty-three, paragraph immediately following the argument based on Equation Five dot Nine. Table Three on the same page records the computed cases.",
+        "path": "README.md",
+        "prior_credit": "Da-Chuan Lu, Zhengdi Sun and Zipei Zhang reported the first three counts in Table Three and gave representatives for modulus three in the first subsection of Appendix D. The uniform list in the Lean target was derived for this registration.",
+        "revision": "efde2fc76224bae4b0505be02db3121b8b6b4a3d",
+        "sha256": "f4033721dbc1058f08f3c7bcfa737787758624fa342d36abbf41d7fcaab34ed4"
+      },
+      "state": "preparing",
+      "target_digest": "0fdf3448d6ba10e87b0d39e369707c6c805fd52b40d3f7a139fe432612515a84"
+    }
+  }
 }
