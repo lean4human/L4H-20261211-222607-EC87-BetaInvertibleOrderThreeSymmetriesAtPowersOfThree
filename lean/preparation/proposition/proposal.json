@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r$ be any positive integer, let $R=\\mathbb Z/3^r\\mathbb Z$, and write the anyon module as $R^2\\oplus R^2$, with the first component for fluxes and the second for characters. Its quadratic form is",
+      "id": "positive-prime-power-domain",
+      "lean_fragment": "  ∀ r : ℕ, 0 < r →\n    let R := ZMod (3 ^ r)\n    let I := Fin 2 ⊕ Fin 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $r$ be any positive integer, let $R=\\mathbb Z/3^r\\mathbb Z$, and write the anyon module as $R^2\\oplus R^2$, with the first component for fluxes and the second for characters. Its quadratic form is\n$$Q(x,y)=x_1y_1+x_2y_2.$$",
+      "id": "quadratic-form-preservation",
+      "lean_fragment": "    let q (v : I → R) : R :=\n      v (Sum.inl 0) * v (Sum.inr 0) + v (Sum.inl 1) * v (Sum.inr 1)\n    let preserves (T : Matrix I I R) : Prop :=\n      ∀ v, q (Matrix.mulVec T v) = q v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T$ be an invertible matrix over $R$ preserving $Q$, with $T^3=I_4$ and $T\\ne I_4$. For any such matrix $U$, write $\\beta(U)$ for its upper-right $2\\times2$ block, the map from the second summand to the first. Require that $\\beta(T)$ and $\\beta(T^2)$ are both invertible.",
+      "id": "exact-order-three",
+      "lean_fragment": "    let generator (T : Matrix I I R) : Prop :=\n      T ^ 3 = 1 ∧ T ≠ 1 ∧ preserves T ∧\n        IsUnit (T.toBlocks₁₂.det) ∧ IsUnit ((T ^ 2).toBlocks₁₂.det)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T$ be an invertible matrix over $R$ preserving $Q$, with $T^3=I_4$ and $T\\ne I_4$. For any such matrix $U$, write $\\beta(U)$ for its upper-right $2\\times2$ block, the map from the second summand to the first. Require that $\\beta(T)$ and $\\beta(T^2)$ are both invertible.",
+      "id": "both-nonidentity-beta-blocks",
+      "lean_fragment": "    let generator (T : Matrix I I R) : Prop :=\n      T ^ 3 = 1 ∧ T ≠ 1 ∧ preserves T ∧\n        IsUnit (T.toBlocks₁₂.det) ∧ IsUnit ((T ^ 2).toBlocks₁₂.det)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equivalence relation is conjugation by an invertible matrix $P$ preserving $Q$ and satisfying $\\beta(P)=0$, with the option to replace a generator by its square. Thus $T$ and $U$ represent the same class if some such $P$ satisfies $PTP^{-1}=U$ or $PT^2P^{-1}=U$.",
+      "id": "gauge-conjugacy-and-relabeling",
+      "lean_fragment": "    let equivalent (T U : Matrix I I R) : Prop :=\n      ∃ P : Matrix I I R, IsUnit P.det ∧ preserves P ∧ P.toBlocks₁₂ = 0 ∧\n        (P * T = U * P ∨ P * T ^ 2 = U * P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses the following explicit classification, derived for this registration. Define\n$$J=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix},\\qquad C=\\begin{pmatrix}0&-1\\\\1&-1\\end{pmatrix},\\qquad H=\\begin{pmatrix}-1&0\\\\0&1\\end{pmatrix},\\qquad T(g)=\\begin{pmatrix}-g&-gJ\\\\-Jg&0\\end{pmatrix}.$$",
+      "id": "representative-matrix-construction",
+      "lean_fragment": "    let J : Matrix (Fin 2) (Fin 2) R := !![0, 1; -1, 0]\n    let C : Matrix (Fin 2) (Fin 2) R := !![0, -1; 1, -1]\n    let H : Matrix (Fin 2) (Fin 2) R := !![-1, 0; 0, 1]\n    let nearIdentity (X : Matrix (Fin 2) (Fin 2) R) : Matrix (Fin 2) (Fin 2) R :=\n      1 + ((3 ^ (r - 1) : ℕ) : R) • X\n    let count : ℕ := if r = 1 then 3 else 7\n    let representative (i : Fin count) : Matrix I I R :=\n      let g : Matrix (Fin 2) (Fin 2) R :=\n        match i.val with\n        | 0 => 1\n        | 1 => C\n        | 2 => H * C * H\n        | 3 => nearIdentity !![0, 1; 0, 0]\n        | 4 => nearIdentity !![0, -1; 0, 0]\n        | 5 => nearIdentity !![1, 0; 0, -1]\n        | 6 => nearIdentity J\n        | _ => 1\n      Matrix.fromBlocks (-g) (-(g * J)) (-(J * g)) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $r=1$ the three representatives are $T(g)$ for $g=I_2,C,HCH$. For every $r\\ge 2$ the seven representatives comprise these three and the four matrices $T(I_2+3^{r-1}X)$ with\n$$X\\in\\left\\{\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\ \\begin{pmatrix}0&-1\\\\0&0\\end{pmatrix},\\ \\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\ J\\right\\}.$$",
+      "id": "representative-parameters-and-counts",
+      "lean_fragment": "    let J : Matrix (Fin 2) (Fin 2) R := !![0, 1; -1, 0]\n    let C : Matrix (Fin 2) (Fin 2) R := !![0, -1; 1, -1]\n    let H : Matrix (Fin 2) (Fin 2) R := !![-1, 0; 0, 1]\n    let nearIdentity (X : Matrix (Fin 2) (Fin 2) R) : Matrix (Fin 2) (Fin 2) R :=\n      1 + ((3 ^ (r - 1) : ℕ) : R) • X\n    let count : ℕ := if r = 1 then 3 else 7\n    let representative (i : Fin count) : Matrix I I R :=\n      let g : Matrix (Fin 2) (Fin 2) R :=\n        match i.val with\n        | 0 => 1\n        | 1 => C\n        | 2 => H * C * H\n        | 3 => nearIdentity !![0, 1; 0, 0]\n        | 4 => nearIdentity !![0, -1; 0, 0]\n        | 5 => nearIdentity !![1, 0; 0, -1]\n        | 6 => nearIdentity J\n        | _ => 1\n      Matrix.fromBlocks (-g) (-(g * J)) (-(J * g)) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The target requires each listed matrix to be an admissible generator and each admissible generator to be equivalent to exactly one listed representative.",
+      "id": "validity-exhaustiveness-and-uniqueness",
+      "lean_fragment": "    (∀ i, generator (representative i)) ∧\n      (∀ T, generator T → ∃! i : Fin count, equivalent (representative i) T)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-efde2fc76224bae4b0505be02db3121b8b6b4a3d",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition specifies one explicit list for the first positive power of three and another for all higher powers. It asks for a proof that the matrices are admissible and represent every gauge class exactly once.",
+      "credit": "Da-Chuan Lu, Zhengdi Sun and Zipei Zhang posed the general classification problem, computed the first three counts in Table Three and listed representatives for modulus three in the first subsection of Appendix D. The registration supplied the proposed uniform list.",
+      "motivation": "In studying when the permutation group on three letters can act with invertible beta blocks away from the identity, the authors identify a separate classification problem for its possible order three generators.",
+      "statement": "For every positive exponent $r$, how many equivalence classes of these order-three generators are there, and what explicit matrices represent all the classes?\n\nThe Lean target uses the following explicit classification, derived for this registration. Define\n$$J=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix},\\qquad C=\\begin{pmatrix}0&-1\\\\1&-1\\end{pmatrix},\\qquad H=\\begin{pmatrix}-1&0\\\\0&1\\end{pmatrix},\\qquad T(g)=\\begin{pmatrix}-g&-gJ\\\\-Jg&0\\end{pmatrix}.$$\n\nFor $r=1$ the three representatives are $T(g)$ for $g=I_2,C,HCH$. For every $r\\ge 2$ the seven representatives comprise these three and the four matrices $T(I_2+3^{r-1}X)$ with\n$$X\\in\\left\\{\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\ \\begin{pmatrix}0&-1\\\\0&0\\end{pmatrix},\\ \\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\ J\\right\\}.$$\nThe target requires each listed matrix to be an admissible generator and each admissible generator to be equivalent to exactly one listed representative.",
+      "title": "Classification of beta-invertible order-three anyon symmetries at powers of three"
+    },
+    "zh": {
+      "contribution": "登记命题给出模数为三时的三个候选代表，以及更高次幂模数下的七个候选代表，要求证明每个代表都符合条件，且每个规范等价类恰好出现一次。",
+      "credit": "Da-Chuan Lu、Zhengdi Sun 和 Zipei Zhang 提出一般分类问题，在表三计算前三个模数的类数，并在附录 D 第一小节列出模数为三的代表。统一的候选列表由本次登记给出。",
+      "motivation": "作者研究三字母置换群的非单位元能否都具有可逆的贝塔分块，并在其中单独提出一般三的幂模数下三阶生成元的分类问题。",
+      "statement": "对每个正整数指数 $r$，求上述三阶生成元的等价类数目，并给出覆盖全部等价类的显式矩阵代表。\n\nLean 目标采用本次登记推导出的如下显式分类。定义\n$$J=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix},\\qquad C=\\begin{pmatrix}0&-1\\\\1&-1\\end{pmatrix},\\qquad H=\\begin{pmatrix}-1&0\\\\0&1\\end{pmatrix},\\qquad T(g)=\\begin{pmatrix}-g&-gJ\\\\-Jg&0\\end{pmatrix}.$$\n\n当 $r=1$ 时，三个代表为 $g=I_2,C,HCH$ 对应的 $T(g)$。对每个 $r\\ge 2$，七个代表包括前述三个以及由如下四个 $X$ 得到的 $T(I_2+3^{r-1}X)$。\n$$X\\in\\left\\{\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix},\\ \\begin{pmatrix}0&-1\\\\0&0\\end{pmatrix},\\ \\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\ J\\right\\}.$$\n目标要求每个列出的矩阵均为符合条件的生成元，且每个符合条件的生成元恰与一个列出的代表等价。",
+      "title": "三的幂模数下贝塔可逆的三阶任意子对称分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-222607-EC87-BetaInvertibleOrderThreeSymmetriesAtPowersOfThree",
+  "review_scope": {
+    "boundary_cases": "The exponent one has three indices. All larger exponents have seven. The positivity hypothesis excludes the zero exponent and the identity is excluded by the order condition.",
+    "correspondence": {
+      "conclusion": "The proposed explicit matrices are admissible, and every admissible matrix is gauge conjugate to exactly one indexed representative up to exchanging the two choices of generator.",
+      "correspondence": "The finite index type gives the claimed count per exponent. The block construction gives its concrete matrices and unique coverage gives the claimed classification.",
+      "definitions": "Fluxes and characters give the ordered coordinates. Their dot product determines the spin and, by polarization, the braiding. The beta block sends characters to fluxes.",
+      "hypotheses": "Each matrix has exact order three, preserves the quadratic form, and has an invertible beta block for each nonidentity power.",
+      "reviewer": "site-review-iD25E6dDw62Mdie03ZS2wU-xfwfC-HDkgkNgDM8KQqc",
+      "scope": "The original authors identified the general cyclic classification as missing. Their low-modulus computations are partial evidence. The registered target proposes specific counts and a uniform list, with its negation rejecting this proposed answer.",
+      "source_statement": "The paragraph after the argument using Equation Five dot Nine asks for the number and general forms of inequivalent order three generators at a general positive power of three. Table Three gives the first three counts."
+    },
+    "dependencies": "The mathematical reading uses the definitions from Sections Two and Three and the question and gauge convention in Section Five. The Lean target imports Mathlib and defines the form, block tests, relation and lists locally.",
+    "domains": "The exponent is a positive natural number. The coefficient ring consists of residues modulo the corresponding power of three. Both summands have two coordinates.",
+    "nonvacuity": "Appendix D exhibits representatives for the smallest modulus. The registration asserts validity for every member of each nonempty list, as well as coverage.",
+    "preparer": "site-publication-efde2fc76224bae4b0505be02db3121b8b6b4a3d",
+    "reviewer": "site-review-iD25E6dDw62Mdie03ZS2wU-xfwfC-HDkgkNgDM8KQqc",
+    "source_sha256": "f4033721dbc1058f08f3c7bcfa737787758624fa342d36abbf41d7fcaab34ed4",
+    "target_digest": "0fdf3448d6ba10e87b0d39e369707c6c805fd52b40d3f7a139fe432612515a84"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Da-Chuan Lu",
+      "Zhengdi Sun",
+      "Zipei Zhang"
+    ],
+    "locator": "Section Five, subsection One, printed page sixty-three, paragraph immediately following the argument based on Equation Five dot Nine. Table Three on the same page records the computed cases.",
+    "path": "README.md",
+    "prior_credit": "Da-Chuan Lu, Zhengdi Sun and Zipei Zhang reported the first three counts in Table Three and gave representatives for modulus three in the first subsection of Appendix D. The uniform list in the Lean target was derived for this registration.",
+    "revision": "efde2fc76224bae4b0505be02db3121b8b6b4a3d",
+    "sha256": "f4033721dbc1058f08f3c7bcfa737787758624fa342d36abbf41d7fcaab34ed4"
+  },
+  "source_digest": "f4033721dbc1058f08f3c7bcfa737787758624fa342d36abbf41d7fcaab34ed4",
+  "sources": {
+    "README.md": {
+      "sha256": "f4033721dbc1058f08f3c7bcfa737787758624fa342d36abbf41d7fcaab34ed4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 0 < r →\n    let R := ZMod (3 ^ r)\n    let I := Fin 2 ⊕ Fin 2\n    let q (v : I → R) : R :=\n      v (Sum.inl 0) * v (Sum.inr 0) + v (Sum.inl 1) * v (Sum.inr 1)\n    let preserves (T : Matrix I I R) : Prop :=\n      ∀ v, q (Matrix.mulVec T v) = q v\n    let generator (T : Matrix I I R) : Prop :=\n      T ^ 3 = 1 ∧ T ≠ 1 ∧ preserves T ∧\n        IsUnit (T.toBlocks₁₂.det) ∧ IsUnit ((T ^ 2).toBlocks₁₂.det)\n    let equivalent (T U : Matrix I I R) : Prop :=\n      ∃ P : Matrix I I R, IsUnit P.det ∧ preserves P ∧ P.toBlocks₁₂ = 0 ∧\n        (P * T = U * P ∨ P * T ^ 2 = U * P)\n    let J : Matrix (Fin 2) (Fin 2) R := !![0, 1; -1, 0]\n    let C : Matrix (Fin 2) (Fin 2) R := !![0, -1; 1, -1]\n    let H : Matrix (Fin 2) (Fin 2) R := !![-1, 0; 0, 1]\n    let nearIdentity (X : Matrix (Fin 2) (Fin 2) R) : Matrix (Fin 2) (Fin 2) R :=\n      1 + ((3 ^ (r - 1) : ℕ) : R) • X\n    let count : ℕ := if r = 1 then 3 else 7\n    let representative (i : Fin count) : Matrix I I R :=\n      let g : Matrix (Fin 2) (Fin 2) R :=\n        match i.val with\n        | 0 => 1\n        | 1 => C\n        | 2 => H * C * H\n        | 3 => nearIdentity !![0, 1; 0, 0]\n        | 4 => nearIdentity !![0, -1; 0, 0]\n        | 5 => nearIdentity !![1, 0; 0, -1]\n        | 6 => nearIdentity J\n        | _ => 1\n      Matrix.fromBlocks (-g) (-(g * J)) (-(J * g)) 0\n    (∀ i, generator (representative i)) ∧\n      (∀ T, generator T → ∃! i : Fin count, equivalent (representative i) T)\n",
+    "state": "preparing",
+    "target_digest": "0fdf3448d6ba10e87b0d39e369707c6c805fd52b40d3f7a139fe432612515a84"
+  },
+  "target_id": "proposition"
+}
