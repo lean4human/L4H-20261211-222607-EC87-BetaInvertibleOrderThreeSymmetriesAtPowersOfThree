@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponent one gives the ring of residues modulo three. The hypothesis excludes the exponent zero and its trivial ring.",
+      "clause": "positive-prime-power-domain",
+      "conclusion": "The classified matrices act over the same residue ring and on the same four coordinates at each exponent.",
+      "definitions": "The residues modulo that power of three form the coefficient ring, and two ordered pairs index the flux and character coordinates.",
+      "dependencies": "Section Five, subsection One, after Equation Five dot Nine gives the exponent range. Equation Three dot Four fixes the coordinates.",
+      "hypotheses": "Positivity is the only restriction on the exponent. Both the base case and arbitrarily large powers occur.",
+      "nonvacuity": "Each positive exponent gives a nonzero ring with at least three residues. The base case is illustrated by Appendix D.",
+      "quantifiers": "The question ranges over every positive natural exponent, with a separate instance of the classification for each exponent.",
+      "scope_and_credit": "Lu, Sun and Zhang pose the general power of three question. Its coefficient ring is fixed before quantifying over generators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This comparison uses the oddness of every positive power of three, including the field case at exponent one.",
+      "clause": "quadratic-form-preservation",
+      "conclusion": "A matrix is an isometry exactly when it leaves the dot product unchanged on all vectors. Polarization then preserves braiding.",
+      "definitions": "The form pairs matching flux and character coordinates. The two products in Lean pair the corresponding entries in the two summands and add them.",
+      "dependencies": "Section Three, subsection One, Equations Three dot Three through Three dot Seven give the coordinate order, spin and braiding.",
+      "hypotheses": "The modulus is odd, so two is invertible. The form from topological spin and the form from half the self-pairing agree in these coordinates.",
+      "nonvacuity": "The identity preserves the form, and a vector with first flux and first character both equal to one has form value one.",
+      "quantifiers": "For each allowed exponent, quadratic form preservation is asserted on every vector in the four-coordinate module.",
+      "scope_and_credit": "The coordinate model is taken from the paper. The Lean term expresses it directly with the two matching coordinate products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent one the coefficient ring has characteristic three. The identity is still explicitly excluded.",
+      "clause": "exact-order-three",
+      "conclusion": "These equations give exact order three, since three is prime and the order divides three.",
+      "definitions": "The order equations use the identity of the four by four matrix ring, so the power is matrix multiplication.",
+      "dependencies": "Equation Five dot Two gives the order condition. The first paragraph of printed page twenty-nine describes the cyclic generator criterion.",
+      "hypotheses": "The cube is the identity and the matrix differs from the identity. The cube equation gives its square as a two-sided inverse.",
+      "nonvacuity": "The first subsection of Appendix D exhibits three classes of order three generators in the base modulus.",
+      "quantifiers": "Each candidate matrix is tested for exact order three at its given positive exponent.",
+      "scope_and_credit": "The cyclic generator conditions used in the paper apply to the classification even when the generator has no extension to a permutation group on three letters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same determinant unit criterion works over the field at exponent one and over the rings with zero divisors at larger exponents.",
+      "clause": "both-nonidentity-beta-blocks",
+      "conclusion": "The two block conditions implement beta invertibility of the full nonidentity part of the cyclic subgroup.",
+      "definitions": "The upper-right block maps characters to fluxes. Its determinant is a unit exactly when the square block over this commutative ring is invertible.",
+      "dependencies": "Equation Two dot Twenty-Seven fixes the direction of the block. The text after Equation Two dot Thirty-One and printed page twenty-nine require each nonidentity power.",
+      "hypotheses": "The block condition is imposed on the candidate and on its square, together with the order and preservation hypotheses.",
+      "nonvacuity": "The paper exhibits generators in Appendix D and reports positive class counts at the first three positive exponents.",
+      "quantifiers": "The two nonidentity elements of each generated order three subgroup are both tested.",
+      "scope_and_credit": "Beta invertibility here is the paper’s condition on a cyclic subgroup. The identity is outside the block tests because its upper-right block is zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity gauge matrix provides reflexivity at all exponents, and the square of the square is the original generator.",
+      "clause": "gauge-conjugacy-and-relabeling",
+      "conclusion": "The two Lean equations express conjugacy to either choice of generator of the same order three subgroup.",
+      "definitions": "A gauge matrix is invertible, preserves the quadratic form, and has zero upper-right block. The second disjunct squares the first generator.",
+      "dependencies": "Section Two, subsection Four, defines the gauge group after Equation Two dot Twenty-Seven. Equation Five dot Five includes cyclic relabeling.",
+      "hypotheses": "The determinant of the conjugator is a unit, allowing multiplication by its inverse on the right of either Lean equation.",
+      "nonvacuity": "The gauge group contains the identity. Replacing a generator by its square preserves the order and interchanges the two invertible block conditions.",
+      "quantifiers": "For each pair of eligible generators, the equivalence test quantifies over a single conjugating matrix over their common ring.",
+      "scope_and_credit": "The paper supplies gauge conjugacy and cyclic relabeling. Their joint action gives the equivalence of cyclic subgroups needed for the count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same block map applies at exponent one and at higher exponents. Only the available parameter indices change.",
+      "clause": "representative-matrix-construction",
+      "conclusion": "The sign placement and multiplication order give precisely the four blocks of the displayed representative map.",
+      "definitions": "The Lean matrices have the displayed entries of J, C and H. Matrix assembly uses negative g, negative g times J, negative J times g, and a zero block.",
+      "dependencies": "The block convention is from Equation Two dot Twenty-Seven and Equation Three dot Four. The explicit matrix map appears in the frozen registration.",
+      "hypotheses": "The parameters and products are read over the same residue ring as the target matrix, and the blocks use the flux and character order.",
+      "nonvacuity": "At each positive exponent the first index selects the identity parameter, so the construction has at least one specified input.",
+      "quantifiers": "The displayed construction associates a four by four matrix to each two by two parameter selected by the representative index.",
+      "scope_and_credit": "The displayed map and parameter matrices are the registration’s proposed answer. Appendix D uses its own representatives for modulus three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An index of the finite type cannot select a higher branch in the base case or the default branch in either case.",
+      "clause": "representative-parameters-and-counts",
+      "conclusion": "The four matrices in the displayed set agree in order and signs with the four further branches of the Lean definition.",
+      "definitions": "The first parameters are the identity, C and the product H C H. The four other parameters use the identity plus a scalar times each displayed matrix X.",
+      "dependencies": "The empirical counts are in Table Three and the base representatives are in Appendix D, first subsection. The full list is given in the registration.",
+      "hypotheses": "The exponent of the scalar is the given exponent minus one. Its natural number power is cast into the coefficient ring.",
+      "nonvacuity": "Table Three reports three, seven and seven at moduli three, nine and twenty-seven. Appendix D supplies representatives at modulus three.",
+      "quantifiers": "The exponent one has exactly three indices, and every exponent at least two has exactly seven indices.",
+      "scope_and_credit": "The first three counts and the Appendix D matrices are credited to Lu, Sun and Zhang. The formula for all positive exponents belongs to the registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two finite index ranges address exponent one and all exponents at least two. The same coverage and uniqueness conditions apply in each range.",
+      "clause": "validity-exhaustiveness-and-uniqueness",
+      "conclusion": "The conjunction asserts that every representative is admissible, every admissible generator has a representative, and different indices give different classes.",
+      "definitions": "The predicate of admissibility and the gauge relation are those defined earlier. Uniqueness is of the representative index.",
+      "dependencies": "The open question on printed page sixty-three asks for both numbers and generic forms. Its formal answer here is the explicit list with validity and unique coverage.",
+      "hypotheses": "The implication uses admissibility as its premise and applies under the enclosing positive exponent and fixed residue ring.",
+      "nonvacuity": "The first conjunct entails admissible matrices at every positive exponent because each proposed index range is nonempty.",
+      "quantifiers": "The first conjunct covers every listed index. The second covers every admissible matrix and asserts exactly one equivalent index.",
+      "scope_and_credit": "A proof would establish the proposed classification. A disproof would invalidate that proposed list and leave the original request for a classification open.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7fa4c2b9a344900a3a124549fe2a0106d7e1cc069e9473721af8a8032ac75068",
+  "repository": "lean4human/L4H-20261211-222607-EC87-BetaInvertibleOrderThreeSymmetriesAtPowersOfThree",
+  "reviewer_operation": "site-review-iD25E6dDw62Mdie03ZS2wU-xfwfC-HDkgkNgDM8KQqc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The separate request for numbers and forms on printed page sixty-three is confirmed by the independent generator column of Table Three and by Appendix D, which displays cyclic representatives even in the absence of a subgroup isomorphic to the permutation group on three letters. The block convention and the test on every nonidentity power are accounted for, and the spin and braiding description yields the quadratic form over the stated odd moduli. The gauge convention and generator relabeling are included. The target explicitly requires admissibility and exactly one index for every eligible generator. Finite case counts and original credit are recorded separately from the proposed answer for every positive exponent.",
+  "source_digest": "f4033721dbc1058f08f3c7bcfa737787758624fa342d36abbf41d7fcaab34ed4",
+  "target_id": "proposition"
+}
