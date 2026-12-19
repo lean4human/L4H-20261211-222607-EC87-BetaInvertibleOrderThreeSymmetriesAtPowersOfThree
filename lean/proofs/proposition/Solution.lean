@@ -57,5 +57,3 @@ theorem wishpool_solution : wishpool_target_prop := by
       rw [hrep k] at hk
       have e := hu (idx k) (hidx k) hk
       exact Fin.ext (by simpa [idx,j] using congrArg Fin.val e)
-
-#print axioms wishpool_solution
